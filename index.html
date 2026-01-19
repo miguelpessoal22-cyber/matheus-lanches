@@ -8,22 +8,21 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Configuração de Cores Personalizadas no Tailwind -->
+    <!-- Configuração de Cores -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
                         brand: {
-                            red: '#DC2626', // Vermelho intenso
-                            dark: '#0A0A0A', // Preto quase total
-                            surface: '#171717', // Cinza muito escuro para cards
-                            border: '#262626' // Bordas sutis
+                            red: '#DC2626', 
+                            dark: '#0A0A0A', 
+                            surface: '#171717', 
+                            border: '#262626' 
                         }
                     },
                     boxShadow: {
                         'glow': '0 0 20px rgba(220, 38, 38, 0.5)',
-                        'glow-sm': '0 0 10px rgba(220, 38, 38, 0.3)',
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
@@ -33,29 +32,15 @@
         }
     </script>
     
-    <!-- Fonte Inter -->
+    <!-- Fonte -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     
     <style>
         body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
-        
-        /* Animações */
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 15px rgba(220, 38, 38, 0.4); } 50% { box-shadow: 0 0 25px rgba(220, 38, 38, 0.7); } }
-        
-        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
-        .animate-slide-in { animation: slideInRight 0.3s ease-out forwards; }
-        .animate-float { animation: float 6s ease-in-out infinite; }
-        .logo-glow { animation: pulse-glow 3s infinite; }
-        
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        
-        /* Cursor de arrastar */
-        .cursor-grab { cursor: grab; }
-        .cursor-grabbing { cursor: grabbing; }
+        .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body class="bg-brand-dark text-gray-100 selection:bg-brand-red selection:text-white">
@@ -63,22 +48,11 @@
     <!-- NAVBAR -->
     <nav id="navbar" class="sticky top-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-brand-border transition-all duration-300">
         <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-            
-            <!-- Logo -->
             <div class="flex items-center gap-3 cursor-pointer group select-none">
                 <div class="relative h-12 w-12 md:h-14 md:w-14">
-                    <!-- Glow effect -->
                     <div class="absolute inset-0 bg-brand-red rounded-xl blur-lg opacity-40 group-hover:opacity-60 transition-opacity duration-500"></div>
-                    
-                    <img 
-                        src="./WhatsApp Image 2026-01-18 at 19.04.03.jpeg" 
-                        alt="Logo" 
-                        class="relative h-full w-full rounded-xl object-cover border-2 border-brand-red shadow-glow z-10"
-                        onerror="this.style.opacity='0'; document.getElementById('logo-fallback').style.opacity='1'"
-                    >
-                    
-                    <!-- Fallback -->
-                    <div id="logo-fallback" class="relative z-10 h-full w-full rounded-xl bg-gradient-to-br from-red-600 to-red-900 text-white flex items-center justify-center border-2 border-red-500 shadow-glow opacity-0 pointer-events-none absolute inset-0">
+                    <img src="./WhatsApp Image 2026-01-18 at 19.04.03.jpeg" alt="Logo" class="relative h-full w-full rounded-xl object-cover border-2 border-brand-red shadow-glow z-10" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex'">
+                    <div id="logo-fallback" class="hidden relative z-10 h-full w-full rounded-xl bg-gradient-to-br from-red-600 to-red-900 text-white items-center justify-center border-2 border-red-500 shadow-glow">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.1.2-2.2.6-3.3.7.8 1.9 1.8 2.9 2.8z"/></svg>
                     </div>
                 </div>
@@ -90,61 +64,30 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Menu Desktop -->
-            <div class="hidden md:flex gap-8 font-semibold text-sm uppercase tracking-wide text-gray-400">
-                <a href="#home" class="hover:text-brand-red transition-colors duration-300">Início</a>
-                <a href="#menu" class="hover:text-brand-red transition-colors duration-300">Cardápio</a>
-                <a href="#about" class="hover:text-brand-red transition-colors duration-300">Sobre</a>
-            </div>
-
-            <!-- Botões Direita -->
+            
             <div class="flex items-center gap-4">
-                <button onclick="toggleCart()" class="relative p-2.5 bg-brand-surface hover:bg-brand-red text-gray-300 hover:text-white rounded-xl transition-all duration-300 group hidden md:flex border border-brand-border hover:border-brand-red">
+                <button onclick="toggleCart()" class="relative p-2.5 bg-brand-surface hover:bg-brand-red text-gray-300 hover:text-white rounded-xl transition-all duration-300 border border-brand-border hover:border-brand-red">
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
                     <span id="cart-count-desktop" class="absolute -top-1 -right-1 bg-white text-brand-red text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-lg hidden">0</span>
                 </button>
-                <button class="md:hidden p-2 text-white active:scale-95 transition-transform" onclick="toggleMobileMenu()">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-brand-surface border-t border-brand-border absolute w-full left-0 shadow-2xl z-40">
-            <div class="p-4 flex flex-col gap-2 font-medium text-gray-300">
-                <a href="#home" onclick="toggleMobileMenu()" class="block p-3 hover:bg-brand-dark rounded-lg hover:text-brand-red">Início</a>
-                <a href="#menu" onclick="toggleMobileMenu()" class="block p-3 hover:bg-brand-dark rounded-lg hover:text-brand-red">Cardápio</a>
-                <a href="#about" onclick="toggleMobileMenu()" class="block p-3 hover:bg-brand-dark rounded-lg hover:text-brand-red">Sobre</a>
             </div>
         </div>
     </nav>
 
     <!-- HERO SECTION -->
     <header id="home" class="relative py-20 lg:py-36 overflow-hidden">
-        <!-- Background -->
         <div class="absolute inset-0 z-0">
             <div class="absolute inset-0 bg-gradient-to-b from-transparent to-brand-dark z-10"></div>
             <div class="absolute inset-0 bg-brand-dark/80 z-10"></div>
-            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1920&q=80" alt="Background" class="w-full h-full object-cover opacity-40 animate-float">
+            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1920&q=80" alt="Background" class="w-full h-full object-cover opacity-40">
         </div>
-        
         <div class="container mx-auto px-4 relative z-20">
             <div class="max-w-3xl animate-fade-in text-center md:text-left">
-                <div class="inline-flex items-center gap-2 bg-brand-red/10 text-brand-red border border-brand-red/20 px-4 py-1.5 rounded-full text-sm font-bold mb-8 backdrop-blur-sm">
-                    🔥 O melhor da cidade
-                </div>
-                <h2 class="text-5xl md:text-6xl lg:text-8xl font-black mb-6 leading-tight tracking-tighter uppercase">
-                    Fome de <br/> <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-red to-red-400 drop-shadow-sm">Gigante?</span>
-                </h2>
-                <p class="text-gray-400 text-lg md:text-xl mb-10 leading-relaxed max-w-lg mx-auto md:mx-0 font-light">
-                    Sabor autêntico, ingredientes premium e aquela maionese caseira que vicia. Peça agora e receba rapidinho.
-                </p>
+                <div class="inline-flex items-center gap-2 bg-brand-red/10 text-brand-red border border-brand-red/20 px-4 py-1.5 rounded-full text-sm font-bold mb-8 backdrop-blur-sm">🔥 O melhor da cidade</div>
+                <h2 class="text-5xl md:text-6xl lg:text-8xl font-black mb-6 leading-tight tracking-tighter uppercase">Fome de <br/> <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-red to-red-400 drop-shadow-sm">Gigante?</span></h2>
+                <p class="text-gray-400 text-lg md:text-xl mb-10 leading-relaxed max-w-lg mx-auto md:mx-0 font-light">Sabor autêntico, ingredientes premium e aquela maionese caseira que vicia.</p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                    <a href="#menu" class="inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-red-700 text-white font-bold py-4 px-10 rounded-full transition-all transform hover:scale-105 shadow-glow-sm">
-                        PEDIR AGORA
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-                    </a>
+                    <a href="#menu" class="inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-red-700 text-white font-bold py-4 px-10 rounded-full transition-all transform hover:scale-105 shadow-glow-sm">PEDIR AGORA <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
                 </div>
             </div>
         </div>
@@ -157,59 +100,24 @@
                 <span class="text-brand-red font-bold tracking-widest uppercase text-xs mb-2 block">Nosso Cardápio</span>
                 <h3 class="text-3xl md:text-5xl font-black text-white uppercase italic">Escolha o seu</h3>
             </div>
-            
-            <!-- Categorias (Scroll Horizontal) -->
             <div id="categories-container" class="w-full md:w-auto flex overflow-x-auto pb-4 gap-2 hide-scrollbar snap-x cursor-grab select-none active:cursor-grabbing">
-                <!-- Preenchido via JS -->
+                <!-- JS preenche -->
             </div>
         </div>
-
-        <!-- Grid de Produtos -->
         <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-            <!-- Preenchido via JS -->
+            <!-- JS preenche -->
         </div>
     </section>
 
-    <!-- SOBRE / INFO -->
-    <section id="about" class="bg-brand-surface py-20 relative overflow-hidden border-t border-brand-border">
-        <div class="container mx-auto px-4 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Horário -->
-                <div class="p-8 bg-brand-dark rounded-2xl border border-brand-border hover:border-brand-red/50 transition-colors group">
-                    <div class="w-14 h-14 bg-brand-surface rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-red"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    </div>
-                    <h4 class="text-lg font-bold text-white mb-2">Funcionamento</h4>
-                    <p class="text-gray-400">Terça a Domingo</p>
-                    <p class="text-brand-red font-bold">18h00 às 23h00</p>
-                </div>
-                
-                <!-- Localização -->
-                <div class="p-8 bg-brand-dark rounded-2xl border border-brand-border hover:border-brand-red/50 transition-colors group">
-                    <div class="w-14 h-14 bg-brand-surface rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-red"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    </div>
-                    <h4 class="text-lg font-bold text-white mb-2">Localização</h4>
-                    <p class="text-gray-400">Av. Paulista, 1000</p>
-                    <p class="text-gray-500 text-sm">São Paulo - SP</p>
-                </div>
-
-                <!-- Contato -->
-                <div class="p-8 bg-brand-dark rounded-2xl border border-brand-border hover:border-brand-red/50 transition-colors group">
-                    <div class="w-14 h-14 bg-brand-surface rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-red"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    </div>
-                    <h4 class="text-lg font-bold text-white mb-2">Delivery</h4>
-                    <p class="text-gray-400">Peça pelo WhatsApp</p>
-                    <p class="text-brand-red font-bold text-xl">(79) 99878-9493</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
+    <!-- FOOTER -->
     <footer class="bg-black text-gray-600 py-10 text-center text-sm border-t border-brand-border pb-24 md:pb-10">
         <p>&copy; 2024 Matheus Lanches. Feito com fome.</p>
     </footer>
+
+    <!-- MARCA D'ÁGUA (VISÍVEL) -->
+    <div class="fixed bottom-2 left-3 z-40 text-gray-500 text-[10px] font-bold uppercase tracking-widest pointer-events-none select-none drop-shadow-md">
+        Ferreira - Web Designer
+    </div>
 
     <!-- BOTÃO FLUTUANTE (Mobile) -->
     <button id="mobile-cart-btn" onclick="toggleCart()" class="md:hidden fixed bottom-6 right-6 z-40 bg-brand-red text-white p-4 rounded-full shadow-glow flex items-center justify-center active:scale-95 hidden transition-transform hover:scale-105">
@@ -219,31 +127,19 @@
 
     <!-- CARRINHO SIDEBAR -->
     <div id="cart-sidebar" class="fixed inset-0 z-50 hidden">
-        <!-- Overlay -->
         <div onclick="toggleCart()" class="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity opacity-0 animate-[fadeIn_0.3s_forwards]"></div>
-        
-        <!-- Conteúdo -->
         <div class="absolute inset-y-0 right-0 w-full max-w-md bg-brand-surface border-l border-brand-border shadow-2xl flex flex-col h-full transform translate-x-full animate-slide-in">
             <div class="flex items-center justify-between p-6 border-b border-brand-border bg-brand-dark">
                 <h2 class="text-2xl font-black text-white uppercase italic">Seu Pedido</h2>
-                <button onclick="toggleCart()" class="p-2 text-gray-400 hover:text-white hover:bg-brand-surface rounded-full transition">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
+                <button onclick="toggleCart()" class="p-2 text-gray-400 hover:text-white hover:bg-brand-surface rounded-full transition"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
             </div>
-
-            <!-- Lista de Itens -->
             <div id="cart-items" class="flex-1 overflow-y-auto p-6 bg-brand-dark space-y-4 pb-80">
-                <!-- Itens serão injetados aqui via JS -->
                 <div class="text-center py-20 opacity-40">
                     <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-4 text-gray-500"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
                     <p class="text-gray-500">Seu carrinho está vazio.</p>
                 </div>
             </div>
-
-            <!-- Rodapé do Carrinho com Inputs -->
             <div id="cart-footer" class="absolute bottom-0 w-full border-t border-brand-border p-5 bg-brand-surface z-10 hidden shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
-                
-                <!-- DADOS DE ENTREGA -->
                 <div class="mb-4 space-y-3">
                     <div>
                         <label class="block text-gray-400 text-xs uppercase font-bold mb-1">Seu Nome</label>
@@ -263,9 +159,7 @@
                                     <option value="Cartão de Débito">Débito</option>
                                     <option value="Dinheiro">Dinheiro</option>
                                 </select>
-                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">
-                                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
-                                </div>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400"><svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg></div>
                             </div>
                         </div>
                     </div>
@@ -274,130 +168,126 @@
                         <input type="text" id="address-input" placeholder="Rua, Número e Ponto de Referência" class="w-full bg-brand-dark border border-brand-border rounded-lg p-3 text-white text-sm focus:outline-none focus:border-brand-red placeholder-gray-600 transition-colors">
                     </div>
                 </div>
-
                 <div class="flex justify-between items-center mb-4 pt-2 border-t border-brand-border/30">
                     <span class="text-gray-400">Total</span>
                     <span id="cart-total" class="text-3xl font-black text-white">R$ 0,00</span>
                 </div>
-                <button onclick="checkout()" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2 active:scale-95">
-                    FINALIZAR NO WHATSAPP
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-                </button>
+                <button onclick="checkout()" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2 active:scale-95">FINALIZAR NO WHATSAPP <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
             </div>
         </div>
     </div>
 
-    <!-- TOAST NOTIFICATION -->
+    <!-- TOAST -->
     <div id="toast" class="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-white text-brand-dark px-6 py-3 rounded-full shadow-glow z-50 flex items-center gap-3 transition-all duration-300 translate-y-20 opacity-0 pointer-events-none w-max">
-        <div class="bg-green-500 p-1 rounded-full text-white">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
+        <div class="bg-green-500 p-1 rounded-full text-white"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
         <span id="toast-message" class="font-bold text-sm">Item adicionado!</span>
     </div>
 
-    <!-- JAVASCRIPT LOGIC -->
     <script>
-        // --- DADOS ---
         const storePhone = "5579998789493"; 
-        
         const categories = ["Todos", "Bacon", "Filé", "Frango", "Coração", "Da Casa", "Calabresa", "Picanha", "Tradicionais", "Hot Dog", "Bebidas"];
         
-        // Imagens genéricas
-        const imgBacon = "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=60";
-        const imgFile = "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=60";
-        const imgFrango = "https://images.unsplash.com/photo-1615551309143-625243160b71?auto=format&fit=crop&w=600&q=60";
-        const imgCoracao = "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=60";
-        const imgCalabresa = "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=600&q=60";
-        const imgPicanha = "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=60";
-        const imgHotDog = "https://images.unsplash.com/photo-1612392062631-94dd858cba88?auto=format&fit=crop&w=600&q=60";
-        const imgBebida = "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=60";
-        const imgTradicional = "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=60";
+        // --- IMAGENS ATUALIZADAS E DIVERSIFICADAS ---
+        const imgs = {
+            bacon: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=60",
+            file: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=600&q=60",
+            frango: "https://images.unsplash.com/photo-1615551309143-625243160b71?auto=format&fit=crop&w=600&q=60",
+            coracao: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=60", // Espetinho representando coração
+            calabresa: "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=600&q=60",
+            picanha: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=60",
+            hotdog: "https://images.unsplash.com/photo-1612392062631-94dd858cba88?auto=format&fit=crop&w=600&q=60",
+            bebida: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=60",
+            vitamina: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=60",
+            suco: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=60",
+            misto: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=60",
+            bauru: "https://images.unsplash.com/photo-1550507992-eb63face8e5e?auto=format&fit=crop&w=600&q=60"
+        };
 
         const products = [
-            // LANCHES DE BACON
-            { id: 101, name: "X-Bacon", category: "Bacon", price: 19.00, image: imgBacon, desc: "Pão, hamburguer, bacon, presunto, mussarela, milho e salada", badge: null },
-            { id: 102, name: "Eggs Bacon", category: "Bacon", price: 20.00, image: imgBacon, desc: "Pão, hamburguer, bacon, ovo, presunto, mussarela, milho e salada", badge: null },
-            { id: 103, name: "X-Bacon Acebolado", category: "Bacon", price: 19.00, image: imgBacon, desc: "Pão, hamburguer, bacon, molho acebolado, presunto, mussarela, milho e salada", badge: null },
-            { id: 104, name: "Bacon à Moda", category: "Bacon", price: 24.00, image: imgBacon, desc: "Pão, 2 hamburgueres, bacon, ovo, presunto, mussarela, milho e salada", badge: null },
-            { id: 105, name: "Super Big Bacon", category: "Bacon", price: 22.00, image: imgBacon, desc: "Pão, hamburguer, bacon, 2 ovos, presunto, mussarela, milho e salada", badge: null },
-            { id: 106, name: "Tchê", category: "Bacon", price: 25.00, image: imgBacon, desc: "Pão, 2 hamburgueres, frango, bacon, presunto, mussarela, milho e salada", badge: "Especial" },
+            // BACON
+            { id: 101, name: "X-Bacon", category: "Bacon", price: 19.00, image: imgs.bacon, desc: "Pão, hamburguer, bacon, presunto, mussarela, milho e salada", badge: null },
+            { id: 102, name: "Eggs Bacon", category: "Bacon", price: 20.00, image: imgs.bacon, desc: "Pão, hamburguer, bacon, ovo, presunto, mussarela, milho e salada", badge: null },
+            { id: 103, name: "X-Bacon Acebolado", category: "Bacon", price: 19.00, image: imgs.bacon, desc: "Pão, hamburguer, bacon, molho acebolado, presunto, mussarela, milho e salada", badge: null },
+            { id: 104, name: "Bacon à Moda", category: "Bacon", price: 24.00, image: imgs.bacon, desc: "Pão, 2 hamburgueres, bacon, ovo, presunto, mussarela, milho e salada", badge: null },
+            { id: 105, name: "Super Big Bacon", category: "Bacon", price: 22.00, image: imgs.bacon, desc: "Pão, hamburguer, bacon, 2 ovos, presunto, mussarela, milho e salada", badge: null },
+            { id: 106, name: "Tchê", category: "Bacon", price: 25.00, image: imgs.bacon, desc: "Pão, 2 hamburgueres, frango, bacon, presunto, mussarela, milho e salada", badge: "Especial" },
 
-            // LANCHES DE FILÉ
-            { id: 201, name: "Eggs Filé", category: "Filé", price: 21.00, image: imgFile, desc: "Pão, hamburguer, filé, ovo, presunto, mussarela, milho e salada", badge: null },
-            { id: 202, name: "X-Filé", category: "Filé", price: 18.00, image: imgFile, desc: "Pão, filé, presunto, mussarela, milho e salada", badge: null },
-            { id: 203, name: "Filé Acebolado", category: "Filé", price: 19.00, image: imgFile, desc: "Pão, filé, molho acebolado, presunto, mussarela, milho e salada", badge: null },
-            { id: 204, name: "Filé a Cavalo", category: "Filé", price: 19.00, image: imgFile, desc: "Pão, filé, ovo, presunto, mussarela, milho e salada", badge: null },
-            { id: 205, name: "Filé Especial", category: "Filé", price: 22.00, image: imgFile, desc: "Pão, filé, bacon, molho acebolado, presunto, mussarela, milho e salada", badge: null },
-            { id: 206, name: "Filé da Casa", category: "Filé", price: 26.00, image: imgFile, desc: "Pão, hamburguer, filé, bacon, frango, ovo, presunto, mussarela, milho e salada", badge: "Top" },
-            { id: 207, name: "Super Filé", category: "Filé", price: 30.00, image: imgFile, desc: "Pão, hamburguer, filé, frango, bacon, salsicha, ovo, presunto, mussarela, milho e salada", badge: "Gigante" },
+            // FILÉ
+            { id: 201, name: "Eggs Filé", category: "Filé", price: 21.00, image: imgs.file, desc: "Pão, hamburguer, filé, ovo, presunto, mussarela, milho e salada", badge: null },
+            { id: 202, name: "X-Filé", category: "Filé", price: 18.00, image: imgs.file, desc: "Pão, filé, presunto, mussarela, milho e salada", badge: null },
+            { id: 203, name: "Filé Acebolado", category: "Filé", price: 19.00, image: imgs.file, desc: "Pão, filé, molho acebolado, presunto, mussarela, milho e salada", badge: null },
+            { id: 204, name: "Filé a Cavalo", category: "Filé", price: 19.00, image: imgs.file, desc: "Pão, filé, ovo, presunto, mussarela, milho e salada", badge: null },
+            { id: 205, name: "Filé Especial", category: "Filé", price: 22.00, image: imgs.file, desc: "Pão, filé, bacon, molho acebolado, presunto, mussarela, milho e salada", badge: null },
+            { id: 206, name: "Filé da Casa", category: "Filé", price: 26.00, image: imgs.file, desc: "Pão, hamburguer, filé, bacon, frango, ovo, presunto, mussarela, milho e salada", badge: "Top" },
+            { id: 207, name: "Super Filé", category: "Filé", price: 30.00, image: imgs.file, desc: "Pão, hamburguer, filé, frango, bacon, salsicha, ovo, presunto, mussarela, milho e salada", badge: "Gigante" },
 
-            // LANCHES DE FRANGO
-            { id: 301, name: "X-Frango", category: "Frango", price: 16.00, image: imgFrango, desc: "Pão, frango, presunto, mussarela, milho e salada", badge: "Barato" },
-            { id: 302, name: "Eggs Frango", category: "Frango", price: 19.00, image: imgFrango, desc: "Pão, hamburguer, frango, ovo, presunto, mussarela, milho e salada", badge: null },
-            { id: 303, name: "Frango Acebolado", category: "Frango", price: 17.00, image: imgFrango, desc: "Pão, frango, molho acebolado, presunto, mussarela, milho e salada", badge: null },
-            { id: 304, name: "Frango Rural", category: "Frango", price: 17.00, image: imgFrango, desc: "Pão, frango, queijo ralado, presunto, mussarela, milho e salada", badge: null },
-            { id: 305, name: "Frango a Cavalo", category: "Frango", price: 18.00, image: imgFrango, desc: "Pão, frango, ovo, presunto, mussarela, milho e salada", badge: null },
-            { id: 306, name: "Frangão", category: "Frango", price: 23.00, image: imgFrango, desc: "Pão, hamburguer, frango, bacon, presunto, mussarela, milho e salada", badge: null },
-            { id: 307, name: "Alasanhado", category: "Frango", price: 25.00, image: imgFrango, desc: "Pão, hamburguer, frango, ovo, purê de batata, presunto, mussarela, milho e salada", badge: "Diferente" },
-            { id: 308, name: "Super Frango", category: "Frango", price: 28.00, image: imgFrango, desc: "Pão, hamburguer, frango, bacon, calabresa, presunto, mussarela, milho e salada", badge: null },
+            // FRANGO
+            { id: 301, name: "X-Frango", category: "Frango", price: 16.00, image: imgs.frango, desc: "Pão, frango, presunto, mussarela, milho e salada", badge: "Barato" },
+            { id: 302, name: "Eggs Frango", category: "Frango", price: 19.00, image: imgs.frango, desc: "Pão, hamburguer, frango, ovo, presunto, mussarela, milho e salada", badge: null },
+            { id: 303, name: "Frango Acebolado", category: "Frango", price: 17.00, image: imgs.frango, desc: "Pão, frango, molho acebolado, presunto, mussarela, milho e salada", badge: null },
+            { id: 304, name: "Frango Rural", category: "Frango", price: 17.00, image: imgs.frango, desc: "Pão, frango, queijo ralado, presunto, mussarela, milho e salada", badge: null },
+            { id: 305, name: "Frango a Cavalo", category: "Frango", price: 18.00, image: imgs.frango, desc: "Pão, frango, ovo, presunto, mussarela, milho e salada", badge: null },
+            { id: 306, name: "Frangão", category: "Frango", price: 23.00, image: imgs.frango, desc: "Pão, hamburguer, frango, bacon, presunto, mussarela, milho e salada", badge: null },
+            { id: 307, name: "Alasanhado", category: "Frango", price: 25.00, image: imgs.frango, desc: "Pão, hamburguer, frango, ovo, purê de batata, presunto, mussarela, milho e salada", badge: "Diferente" },
+            { id: 308, name: "Super Frango", category: "Frango", price: 28.00, image: imgs.frango, desc: "Pão, hamburguer, frango, bacon, calabresa, presunto, mussarela, milho e salada", badge: null },
 
-            // LANCHES DE CORAÇÃO
-            { id: 401, name: "X-Coração", category: "Coração", price: 21.00, image: imgCoracao, desc: "Pão, coração, presunto, mussarela, milho e salada", badge: null },
-            { id: 402, name: "Eggs Coração", category: "Coração", price: 23.00, image: imgCoracao, desc: "Pão, hamburguer, coração, ovo, presunto, mussarela, milho e salada", badge: null },
-            { id: 403, name: "Coração a Cavalo", category: "Coração", price: 22.00, image: imgCoracao, desc: "Pão, coração, ovo, presunto, mussarela, milho e salada", badge: null },
-            { id: 404, name: "Coração Especial", category: "Coração", price: 28.00, image: imgCoracao, desc: "Pão, hamburguer, coração, bacon, molho acebolado, presunto, mussarela, milho e salada", badge: "Especial" },
+            // CORAÇÃO
+            { id: 401, name: "X-Coração", category: "Coração", price: 21.00, image: imgs.coracao, desc: "Pão, coração, presunto, mussarela, milho e salada", badge: null },
+            { id: 402, name: "Eggs Coração", category: "Coração", price: 23.00, image: imgs.coracao, desc: "Pão, hamburguer, coração, ovo, presunto, mussarela, milho e salada", badge: null },
+            { id: 403, name: "Coração a Cavalo", category: "Coração", price: 22.00, image: imgs.coracao, desc: "Pão, coração, ovo, presunto, mussarela, milho e salada", badge: null },
+            { id: 404, name: "Coração Especial", category: "Coração", price: 28.00, image: imgs.coracao, desc: "Pão, hamburguer, coração, bacon, molho acebolado, presunto, mussarela, milho e salada", badge: "Especial" },
 
-            // LANCHES DA CASA
-            { id: 501, name: "Eggs Duplo", category: "Da Casa", price: 22.00, image: imgBacon, desc: "Pão, 2 hamburgueres, 2 ovos, 2 presuntos, 2 mussarelas, milho e salada", badge: null },
-            { id: 502, name: "A Moda da Casa", category: "Da Casa", price: 26.00, image: imgPicanha, desc: "Pão, hamburguer, hamburguer de picanha, hamburguer de frango, 2 ovos, 2 presuntos, 2 mussarelas, milho e salada", badge: "Fome?" },
-            { id: 503, name: "Super Lanche", category: "Da Casa", price: 30.00, image: imgBacon, desc: "Pão, 3 hamburgueres, filé de frango, 2 ovos, 2 presuntos, 2 mussarela, milho e salada", badge: "Gigante" },
-            { id: 504, name: "Super da Casa", category: "Da Casa", price: 18.00, image: imgBacon, desc: "Pão, 2 hamburgueres, ovo, presunto, mussarela, milho e salada", badge: null },
-            { id: 505, name: "Super Especial da Casa", category: "Da Casa", price: 23.00, image: imgCoracao, desc: "Pão, 2 hamburgueres, ovo, coração, presunto, mussarela, milho e salada", badge: null },
-            { id: 506, name: "Super Eggs Duplo", category: "Da Casa", price: 29.00, image: imgBacon, desc: "Pão, 2 hamburgueres, 2 ovos, 2 presuntos, 2 mussarelas, filé, salsicha, milho e salada", badge: null },
-            { id: 507, name: "X-Tudo", category: "Da Casa", price: 36.00, image: imgBacon, desc: "Pão, hamburguer, filé, coração, bacon, calabresa, frango, ovo, salsicha, presunto, mussarela, milho e salada", badge: "Monstro" },
-            { id: 508, name: "Super X-Tudo", category: "Da Casa", price: 40.00, image: imgBacon, desc: "Pão, 2 hamburgueres, filé, coração, bacon, calabresa, frango, ovo, 2 salsichas, 2 presuntos, 2 mussarelas, milho e salada", badge: "O Maior" },
+            // DA CASA
+            { id: 501, name: "Eggs Duplo", category: "Da Casa", price: 22.00, image: imgs.bacon, desc: "Pão, 2 hamburgueres, 2 ovos, 2 presuntos, 2 mussarelas, milho e salada", badge: null },
+            { id: 502, name: "A Moda da Casa", category: "Da Casa", price: 26.00, image: imgs.picanha, desc: "Pão, hamburguer, hamburguer de picanha, hamburguer de frango, 2 ovos, 2 presuntos, 2 mussarelas, milho e salada", badge: "Fome?" },
+            { id: 503, name: "Super Lanche", category: "Da Casa", price: 30.00, image: imgs.bacon, desc: "Pão, 3 hamburgueres, filé de frango, 2 ovos, 2 presuntos, 2 mussarela, milho e salada", badge: "Gigante" },
+            { id: 504, name: "Super da Casa", category: "Da Casa", price: 18.00, image: imgs.bacon, desc: "Pão, 2 hamburgueres, ovo, presunto, mussarela, milho e salada", badge: null },
+            { id: 505, name: "Super Especial da Casa", category: "Da Casa", price: 23.00, image: imgs.coracao, desc: "Pão, 2 hamburgueres, ovo, coração, presunto, mussarela, milho e salada", badge: null },
+            { id: 506, name: "Super Eggs Duplo", category: "Da Casa", price: 29.00, image: imgs.bacon, desc: "Pão, 2 hamburgueres, 2 ovos, 2 presuntos, 2 mussarelas, filé, salsicha, milho e salada", badge: null },
+            { id: 507, name: "X-Tudo", category: "Da Casa", price: 36.00, image: imgs.bacon, desc: "Pão, hamburguer, filé, coração, bacon, calabresa, frango, ovo, salsicha, presunto, mussarela, milho e salada", badge: "Monstro" },
+            { id: 508, name: "Super X-Tudo", category: "Da Casa", price: 40.00, image: imgs.bacon, desc: "Pão, 2 hamburgueres, filé, coração, bacon, calabresa, frango, ovo, 2 salsichas, 2 presuntos, 2 mussarelas, milho e salada", badge: "O Maior" },
 
-            // LANCHES DE CALABRESA
-            { id: 601, name: "X-Calabresa", category: "Calabresa", price: 16.00, image: imgCalabresa, desc: "Pão, calabresa, presunto, mussarela, milho e salada", badge: "Barato" },
-            { id: 602, name: "Calabresa Acebolada", category: "Calabresa", price: 17.00, image: imgCalabresa, desc: "Pão, calabresa, molho acebolado, presunto, mussarela, milho e salada", badge: null },
-            { id: 603, name: "Eggs Calabresa", category: "Calabresa", price: 19.00, image: imgCalabresa, desc: "Pão, hamburguer, calabresa, ovo, presunto, mussarela, milho e salada", badge: null },
-            { id: 604, name: "Calabresa ao Filé", category: "Calabresa", price: 23.00, image: imgCalabresa, desc: "Pão, hamburguer, calabresa, filé, presunto, mussarela, milho e salada", badge: null },
-            { id: 605, name: "Calabresa e Coração", category: "Calabresa", price: 23.00, image: imgCalabresa, desc: "Pão, hamburguer, calabresa, coração, presunto, mussarela, milho e salada", badge: null },
+            // CALABRESA
+            { id: 601, name: "X-Calabresa", category: "Calabresa", price: 16.00, image: imgs.calabresa, desc: "Pão, calabresa, presunto, mussarela, milho e salada", badge: "Barato" },
+            { id: 602, name: "Calabresa Acebolada", category: "Calabresa", price: 17.00, image: imgs.calabresa, desc: "Pão, calabresa, molho acebolado, presunto, mussarela, milho e salada", badge: null },
+            { id: 603, name: "Eggs Calabresa", category: "Calabresa", price: 19.00, image: imgs.calabresa, desc: "Pão, hamburguer, calabresa, ovo, presunto, mussarela, milho e salada", badge: null },
+            { id: 604, name: "Calabresa ao Filé", category: "Calabresa", price: 23.00, image: imgs.calabresa, desc: "Pão, hamburguer, calabresa, filé, presunto, mussarela, milho e salada", badge: null },
+            { id: 605, name: "Calabresa e Coração", category: "Calabresa", price: 23.00, image: imgs.calabresa, desc: "Pão, hamburguer, calabresa, coração, presunto, mussarela, milho e salada", badge: null },
 
-            // LANCHES DE PICANHA
-            { id: 701, name: "X-Picanha", category: "Picanha", price: 23.00, image: imgPicanha, desc: "Pão, hamburguer de picanha, filé, vinagrete, presunto, mussarela, milho e salada", badge: null },
-            { id: 702, name: "Eggs Picanha", category: "Picanha", price: 25.00, image: imgPicanha, desc: "Pão, hamburguer de picanha, filé, ovo, vinagrete, presunto, mussarela, milho e salada", badge: null },
-            { id: 703, name: "Picanha e Calabresa", category: "Picanha", price: 29.00, image: imgPicanha, desc: "Pão, hamburguer de picanha, filé, calabresa, ovo, vinagrete, presunto, mussarela, milho e salada", badge: null },
-            { id: 704, name: "Picanha ao Frango", category: "Picanha", price: 29.00, image: imgPicanha, desc: "Pão, hamburguer de picanha, filé, frango, ovo, vinagrete, presunto, mussarela, milho e salada", badge: null },
-            { id: 705, name: "Picanha Especial", category: "Picanha", price: 29.00, image: imgPicanha, desc: "Pão, hamburguer de picanha, filé, bacon, ovo, vinagrete, presunto, mussarela, milho e salada", badge: "Top" },
+            // PICANHA
+            { id: 701, name: "X-Picanha", category: "Picanha", price: 23.00, image: imgs.picanha, desc: "Pão, hamburguer de picanha, filé, vinagrete, presunto, mussarela, milho e salada", badge: null },
+            { id: 702, name: "Eggs Picanha", category: "Picanha", price: 25.00, image: imgs.picanha, desc: "Pão, hamburguer de picanha, filé, ovo, vinagrete, presunto, mussarela, milho e salada", badge: null },
+            { id: 703, name: "Picanha e Calabresa", category: "Picanha", price: 29.00, image: imgs.picanha, desc: "Pão, hamburguer de picanha, filé, calabresa, ovo, vinagrete, presunto, mussarela, milho e salada", badge: null },
+            { id: 704, name: "Picanha ao Frango", category: "Picanha", price: 29.00, image: imgs.picanha, desc: "Pão, hamburguer de picanha, filé, frango, ovo, vinagrete, presunto, mussarela, milho e salada", badge: null },
+            { id: 705, name: "Picanha Especial", category: "Picanha", price: 29.00, image: imgs.picanha, desc: "Pão, hamburguer de picanha, filé, bacon, ovo, vinagrete, presunto, mussarela, milho e salada", badge: "Top" },
 
-            // LANCHES TRADICIONAIS
-            { id: 801, name: "Bauru", category: "Tradicionais", price: 11.00, image: imgTradicional, desc: "Pão, presunto, mussarela, tomate e manteiga", badge: null },
-            { id: 802, name: "Queijo Quente", category: "Tradicionais", price: 10.00, image: imgTradicional, desc: "Pão, mussarela e manteiga", badge: null },
-            { id: 803, name: "Misto Quente", category: "Tradicionais", price: 11.00, image: imgTradicional, desc: "Pão, presunto, mussarela e manteiga", badge: null },
-            { id: 804, name: "Americano", category: "Tradicionais", price: 12.00, image: imgTradicional, desc: "Pão, ovo, presunto, mussarela, milho e salada", badge: null },
-            { id: 805, name: "Hamburguer", category: "Tradicionais", price: 10.00, image: imgTradicional, desc: "Pão, hamburguer, milho e salada", badge: null },
-            { id: 806, name: "X-Burguer", category: "Tradicionais", price: 12.00, image: imgTradicional, desc: "Pão, hamburguer, presunto, mussarela, milho e salada", badge: null },
-            { id: 807, name: "X-Burguer Acebolado", category: "Tradicionais", price: 13.00, image: imgTradicional, desc: "Pão, hamburguer, molho acebolado, presunto, mussarela, milho e salada", badge: null },
-            { id: 808, name: "Eggs", category: "Tradicionais", price: 13.00, image: imgTradicional, desc: "Pão, hamburguer, ovo, presunto, mussarela, milho e salada", badge: null },
-            { id: 809, name: "Eggs Acebolado", category: "Tradicionais", price: 14.00, image: imgTradicional, desc: "Pão, hamburguer, ovo, molho acebolado, presunto, mussarela, milho e salada", badge: null },
-            { id: 810, name: "Super Eggs", category: "Tradicionais", price: 15.00, image: imgTradicional, desc: "Pão, hamburguer, salsicha, ovo, presunto, mussarela, milho e salada", badge: null },
+            // TRADICIONAIS
+            { id: 801, name: "Bauru", category: "Tradicionais", price: 11.00, image: imgs.bauru, desc: "Pão, presunto, mussarela, tomate e manteiga", badge: null },
+            { id: 802, name: "Queijo Quente", category: "Tradicionais", price: 10.00, image: imgs.misto, desc: "Pão, mussarela e manteiga", badge: null },
+            { id: 803, name: "Misto Quente", category: "Tradicionais", price: 11.00, image: imgs.misto, desc: "Pão, presunto, mussarela e manteiga", badge: null },
+            { id: 804, name: "Americano", category: "Tradicionais", price: 12.00, image: imgs.misto, desc: "Pão, ovo, presunto, mussarela, milho e salada", badge: null },
+            { id: 805, name: "Hamburguer", category: "Tradicionais", price: 10.00, image: imgs.file, desc: "Pão, hamburguer, milho e salada", badge: null },
+            { id: 806, name: "X-Burguer", category: "Tradicionais", price: 12.00, image: imgs.file, desc: "Pão, hamburguer, presunto, mussarela, milho e salada", badge: null },
+            { id: 807, name: "X-Burguer Acebolado", category: "Tradicionais", price: 13.00, image: imgs.file, desc: "Pão, hamburguer, molho acebolado, presunto, mussarela, milho e salada", badge: null },
+            { id: 808, name: "Eggs", category: "Tradicionais", price: 13.00, image: imgs.file, desc: "Pão, hamburguer, ovo, presunto, mussarela, milho e salada", badge: null },
+            { id: 809, name: "Eggs Acebolado", category: "Tradicionais", price: 14.00, image: imgs.file, desc: "Pão, hamburguer, ovo, molho acebolado, presunto, mussarela, milho e salada", badge: null },
+            { id: 810, name: "Super Eggs", category: "Tradicionais", price: 15.00, image: imgs.file, desc: "Pão, hamburguer, salsicha, ovo, presunto, mussarela, milho e salada", badge: null },
 
-            // CACHORRO QUENTE
-            { id: 901, name: "Cachorro Quente", category: "Hot Dog", price: 15.00, image: imgHotDog, desc: "Pão, salsicha, vinagrete, alface, purê, milho, batata palha e queijo ralado", badge: null },
-            { id: 902, name: "Passaporte de Bacon", category: "Hot Dog", price: 25.00, image: imgHotDog, desc: "Pão, salsicha, bacon, ovo de codorna, vinagrete, alface, purê, milho, batata palha e queijo ralado", badge: null },
-            { id: 903, name: "Passaporte de Calabresa", category: "Hot Dog", price: 25.00, image: imgHotDog, desc: "Pão, salsicha, calabresa, ovo de codorna, vinagrete, alface, purê, milho, batata palha e queijo ralado", badge: null },
-            { id: 904, name: "Passaporte de Frango", category: "Hot Dog", price: 25.00, image: imgHotDog, desc: "Pão, salsicha, frango, ovo de codorna, vinagrete, alface, purê, milho, batata palha e queijo ralado", badge: null },
-            { id: 905, name: "Passaporte de Carne", category: "Hot Dog", price: 25.00, image: imgHotDog, desc: "Pão, salsicha, carne moída, ovo de codorna, vinagrete, alface, purê, milho, batata palha e queijo ralado", badge: null },
-            { id: 906, name: "Passaporte Carne e Frango", category: "Hot Dog", price: 30.00, image: imgHotDog, desc: "Pão, salsicha, carne moída, frango, ovo de codorna, vinagrete, alface, purê, milho, batata palha e queijo ralado", badge: "Completo" },
+            // HOT DOG
+            { id: 901, name: "Cachorro Quente", category: "Hot Dog", price: 15.00, image: imgs.hotdog, desc: "Pão, salsicha, vinagrete, alface, purê, milho, batata palha e queijo ralado", badge: null },
+            { id: 902, name: "Passaporte de Bacon", category: "Hot Dog", price: 25.00, image: imgs.hotdog, desc: "Pão, salsicha, bacon, ovo de codorna, vinagrete, alface, purê, milho, batata palha e queijo ralado", badge: null },
+            { id: 903, name: "Passaporte de Calabresa", category: "Hot Dog", price: 25.00, image: imgs.hotdog, desc: "Pão, salsicha, calabresa, ovo de codorna, vinagrete, alface, purê, milho, batata palha e queijo ralado", badge: null },
+            { id: 904, name: "Passaporte de Frango", category: "Hot Dog", price: 25.00, image: imgs.hotdog, desc: "Pão, salsicha, frango, ovo de codorna, vinagrete, alface, purê, milho, batata palha e queijo ralado", badge: null },
+            { id: 905, name: "Passaporte de Carne", category: "Hot Dog", price: 25.00, image: imgs.hotdog, desc: "Pão, salsicha, carne moída, ovo de codorna, vinagrete, alface, purê, milho, batata palha e queijo ralado", badge: null },
+            { id: 906, name: "Passaporte Carne e Frango", category: "Hot Dog", price: 30.00, image: imgs.hotdog, desc: "Pão, salsicha, carne moída, frango, ovo de codorna, vinagrete, alface, purê, milho, batata palha e queijo ralado", badge: "Completo" },
 
             // BEBIDAS
-            { id: 1001, name: "Refrigerante Lata", category: "Bebidas", price: 6.00, image: imgBebida, desc: "Lata 350ml", badge: null },
-            { id: 1002, name: "Refrigerante 1L", category: "Bebidas", price: 8.00, image: imgBebida, desc: "Garrafa 1 Litro", badge: null },
-            { id: 1003, name: "Refrigerante 2L", category: "Bebidas", price: 13.00, image: imgBebida, desc: "Garrafa 2 Litros", badge: null },
-            { id: 1004, name: "Suco s/ Leite", category: "Bebidas", price: 6.00, image: imgBebida, desc: "Copo 500ml", badge: null },
-            { id: 1005, name: "Suco c/ Leite", category: "Bebidas", price: 7.00, image: imgBebida, desc: "Copo 500ml", badge: null },
-            { id: 1006, name: "Bomba Baiana", category: "Bebidas", price: 10.00, image: imgBebida, desc: "Vitamina especial", badge: null }
+            { id: 1001, name: "Refrigerante Lata", category: "Bebidas", price: 6.00, image: imgs.bebida, desc: "Lata 350ml", badge: null },
+            { id: 1002, name: "Refrigerante 1L", category: "Bebidas", price: 8.00, image: imgs.bebida, desc: "Garrafa 1 Litro", badge: null },
+            { id: 1003, name: "Refrigerante 2L", category: "Bebidas", price: 13.00, image: imgs.bebida, desc: "Garrafa 2 Litros", badge: null },
+            { id: 1004, name: "Suco s/ Leite", category: "Bebidas", price: 6.00, image: imgs.suco, desc: "Copo 500ml", badge: null },
+            { id: 1005, name: "Suco c/ Leite", category: "Bebidas", price: 7.00, image: imgs.suco, desc: "Copo 500ml", badge: null },
+            { id: 1006, name: "Bomba Baiana", category: "Bebidas", price: 10.00, image: imgs.vitamina, desc: "Vitamina especial", badge: null }
         ];
 
         let cart = [];
@@ -407,7 +297,6 @@
             renderCategories();
             renderProducts();
             
-            // Drag to scroll logic for PC
             const slider = document.getElementById('categories-container');
             let isDown = false;
             let startX;
@@ -434,7 +323,7 @@
                 if(!isDown) return;
                 e.preventDefault();
                 const x = e.pageX - slider.offsetLeft;
-                const walk = (x - startX) * 2; //scroll-fast
+                const walk = (x - startX) * 2; 
                 slider.scrollLeft = scrollLeft - walk;
             });
         });
@@ -461,15 +350,12 @@
             
             grid.innerHTML = filtered.map(p => `
                 <div class="group bg-brand-surface rounded-xl border border-brand-border p-3 flex gap-3 hover:border-brand-red/50 transition-all duration-300 hover:shadow-lg hover:shadow-brand-red/5 animate-fade-in">
-                    
-                    <!-- Imagem Compacta na Esquerda -->
                     <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0">
                         <div class="absolute inset-0 bg-brand-red/10 rounded-lg group-hover:bg-transparent transition-colors"></div>
-                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover rounded-lg border border-brand-border group-hover:scale-105 transition-transform duration-500">
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover rounded-lg border border-brand-border group-hover:scale-105 transition-transform duration-500" 
+                             onerror="this.src='https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=60'">
                         ${p.badge ? `<span class="absolute -top-2 -left-2 px-2 py-0.5 rounded text-[10px] font-bold uppercase text-white shadow-sm z-10 ${p.badge === 'Novo' ? 'bg-green-600' : 'bg-brand-red'}">${p.badge}</span>` : ''}
                     </div>
-
-                    <!-- Conteúdo na Direita -->
                     <div class="flex-1 flex flex-col justify-between min-w-0">
                         <div>
                             <div class="flex justify-between items-start gap-2">
@@ -477,7 +363,6 @@
                             </div>
                             <p class="text-gray-400 text-xs mt-1 leading-relaxed line-clamp-2">${p.desc}</p>
                         </div>
-                        
                         <div class="flex items-center justify-between mt-2 pt-2 border-t border-brand-border/30">
                             <span class="text-base sm:text-lg font-black text-brand-red">R$ ${p.price.toFixed(2)}</span>
                             <button onclick="addToCart(${p.id})" class="h-8 px-3 flex items-center gap-1 bg-brand-dark border border-brand-border text-white text-xs font-bold uppercase rounded-lg hover:bg-brand-red hover:border-brand-red transition-all active:scale-95">
@@ -493,13 +378,7 @@
         function addToCart(id) {
             const product = products.find(p => p.id === id);
             const existing = cart.find(item => item.id === id);
-            
-            if (existing) {
-                existing.quantity++;
-            } else {
-                cart.push({ ...product, quantity: 1 });
-            }
-            
+            if (existing) { existing.quantity++; } else { cart.push({ ...product, quantity: 1 }); }
             updateCartUI();
             showToast(`Adicionado: ${product.name}`);
             toggleCart(true); 
@@ -509,9 +388,7 @@
             const item = cart.find(i => i.id === id);
             if (item) {
                 item.quantity += change;
-                if (item.quantity <= 0) {
-                    cart = cart.filter(i => i.id !== id);
-                }
+                if (item.quantity <= 0) { cart = cart.filter(i => i.id !== id); }
             }
             updateCartUI();
         }
@@ -568,10 +445,9 @@
         function toggleCart(forceOpen = null) {
             const sidebar = document.getElementById('cart-sidebar');
             const isOpen = !sidebar.classList.contains('hidden');
-            
             if (forceOpen === true || (forceOpen === null && !isOpen)) {
                 sidebar.classList.remove('hidden');
-                document.body.style.overflow = 'hidden'; // Evita rolar o fundo
+                document.body.style.overflow = 'hidden';
             } else {
                 sidebar.classList.add('hidden');
                 document.body.style.overflow = '';
@@ -587,51 +463,35 @@
             const toast = document.getElementById('toast');
             const msgEl = document.getElementById('toast-message');
             msgEl.innerText = msg;
-            
             toast.classList.remove('opacity-0', 'translate-y-20', 'pointer-events-none');
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-20', 'pointer-events-none');
-            }, 3000);
+            setTimeout(() => { toast.classList.add('opacity-0', 'translate-y-20', 'pointer-events-none'); }, 3000);
         }
 
         function checkout() {
             if (cart.length === 0) return;
-
             const name = document.getElementById('name-input').value;
             const bairro = document.getElementById('bairro-input').value;
             const address = document.getElementById('address-input').value;
             const payment = document.getElementById('payment-input').value;
 
-            if (!name) {
-                alert("Por favor, digite seu nome!");
-                return;
-            }
-            if (!address) {
-                alert("Por favor, digite o endereço de entrega!");
-                return;
-            }
+            if (!name) { alert("Por favor, digite seu nome!"); return; }
+            if (!address) { alert("Por favor, digite o endereço de entrega!"); return; }
 
             const total = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
 
-            // MENSAGEM FORMATADA (Estilo Clean)
-            let message = `🍔 *PEDIDO - MATHEUS LANCHES*\n\n`;
-            
-            message += `👤 *Cliente:* ${name}\n`;
-            message += `💳 *Pagamento:* ${payment}\n`;
-            message += `📍 *Entrega:* Aracaju - ${bairro || 'Bairro não informado'}\n`;
-            message += `🏠 *Endereço:* ${address}\n\n`;
-
-            message += `🛒 *ITENS:*\n`;
+            let message = `🥤 *PEDIDO - MATHEUS LANCHES*\n`;
+            message += `👤 Cliente: ${name}\n`;
+            message += `💳 Pagamento: ${payment}\n`;
+            message += `📍 Entrega: Aracaju: ${bairro || 'Bairro não informado'}\n`;
+            message += `🏠 Endereço: ${address}\n\n`;
+            message += `ITENS:\n`;
             cart.forEach(item => {
                 message += `- ${item.quantity}x ${item.name} (R$ ${(item.price * item.quantity).toFixed(2)})\n`;
             });
-            
-            message += `\n🧾 *RESUMO:*\n`;
+            message += `\n🧾 RESUMO:\n`;
             message += `Subtotal: R$ ${total.toFixed(2)}\n`;
             message += `Taxa de Entrega: A combinar\n`;
-            message += `💰 *TOTAL FINAL: R$ ${total.toFixed(2)}* (+ Taxa)\n\n`;
-            
-            message += `✅ *Aguardo confirmação!*`;
+            message += `💰 TOTAL FINAL: R$ ${total.toFixed(2)} (+ Taxa)\n`;
             
             window.open(`https://wa.me/${storePhone}?text=${encodeURIComponent(message)}`, '_blank');
         }
